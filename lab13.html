@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Registration Form</h2>
+  <form id="studentForm" onsubmit="return validateForm()">
+    <label>Enrollment Number:</label>
+    <input type="text" id="enrollment" required>
+
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Email ID:</label>
+    <input type="email" id="email" required>
+
+    <label>Password:</label>
+    <input type="password" id="password" required>
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword" required>
+
+    <label>Phone Number:</label>
+    <input type="text" id="phone" required>
+
+    <label>Address:</label>
+    <textarea id="address" required></textarea>
+
+    <label>Gender:</label>
+    <select id="gender" required>
+      <option value="">Select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label>Branch:</label>
+    <select id="branch" required>
+      <option value="">Select</option>
+      <option value="Computer Science">Computer Science</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Mechanical">Mechanical</option>
+      <option value="Civil">Civil</option>
+      <option value="Electrical">Electrical</option>
+    </select>
+
+    <div id="errorMsg" class="error"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let enrollment = document.getElementById("enrollment").value.trim();
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+      let phone = document.getElementById("phone").value.trim();
+      let address = document.getElementById("address").value.trim();
+      let gender = document.getElementById("gender").value;
+      let branch = document.getElementById("branch").value;
+      let errorMsg = document.getElementById("errorMsg");
+
+      errorMsg.innerHTML = "";
+
+      // Enrollment number validation
+      if (!/^[0-9]{6,10}$/.test(enrollment)) {
+        errorMsg.innerHTML = "Enrollment number must be 6-10 digits.";
+        return false;
+      }
+
+      // Name validation
+      if (!/^[A-Za-z ]+$/.test(name)) {
+        errorMsg.innerHTML = "Name must contain only letters.";
+        return false;
+      }
+
+      // Email validation
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        errorMsg.innerHTML = "Invalid email format.";
+        return false;
+      }
+
+      // Password validation
+      if (password.length < 6) {
+        errorMsg.innerHTML = "Password must be at least 6 characters.";
+        return false;
+      }
+
+      if (password !== confirmPassword) {
+        errorMsg.innerHTML = "Passwords do not match.";
+        return false;
+      }
+
+      // Phone validation
+      if (!/^[0-9]{10}$/.test(phone)) {
+        errorMsg.innerHTML = "Phone number must be 10 digits.";
+        return false;
+      }
+
+      // Address validation
+      if (address.length < 5) {
+        errorMsg.innerHTML = "Address must be at least 5 characters.";
+        return false;
+      }
+
+      // Gender and Branch validation
+      if (gender === "" || branch === "") {
+        errorMsg.innerHTML = "Please select gender and branch.";
+        return false;
+      }
+
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</body>
+</html>
